@@ -1,45 +1,23 @@
 # QUANTA-FL
-CKKS-Optimized Federated Learning via Model Quantization
 
+**Quantified Uncertainty & Adaptive Noise Treatment for Aggregation in Federated Learning**
 
-
-
-## Abstract
-
-QUANTA-FL is a research-oriented framework that investigates the trade-off between communication efficiency, model accuracy, and cryptographic overhead in Federated Learning (FL) systems secured with CKKS Homomorphic Encryption.
-
-The core idea is to integrate **post-training quantization techniques** into FL pipelines in order to reduce ciphertext size and communication cost while preserving acceptable model performance under encrypted aggregation.
-
-This project provides an experimental environment to evaluate:
-
-- Federated Learning under standard conditions  
-- Federated Learning with CKKS encryption  
-- Federated Learning with CKKS + model quantization optimization  
+[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.20+-red.svg)](https://streamlit.io/)
 
 ---
 
-## Research Problem
+## À propos
 
-Federated Learning with Homomorphic Encryption introduces a significant overhead due to:
+QUANTA-FL est un framework open-source dédié à la **simulation**, l'**analyse** et l'**optimisation** du Federated Learning sous chiffrement homomorphe CKKS. Il intègre des contributions théoriques originales pour modéliser la propagation du bruit homomorphe et optimiser l'agrégation des modèles.
 
-- Large ciphertext expansion
-- High communication bandwidth requirements
-- Accumulated computational noise in CKKS
-- Encoding inefficiencies for floating-point model parameters
+### Fondations scientifiques
 
-This project addresses the following question:
+| Contribution | Description |
+|-------------|-------------|
+| **Processus stochastique $\{\mathcal{E}_t\}_{t=0}^T$** | Modélisation dynamique de la propagation du bruit CKKS au fil des tours d'agrégation. |
+| **Pondération BLUE $\beta_k \propto 1/\sigma_k^2$** | Minimisation de la variance de l'erreur agrégée via un estimateur optimal (théorème de Gauss-Markov). |
+| **Score de pertinence $\mathcal{Q}_k$** | Intégration de la qualité intrinsèque des données locales dans les poids d'agrégation. |
+| **Compromis $\gamma \in [0,1]$** | Arbitrage paramétrique entre représentativité statistique ($n_k/n$) et qualité du chiffrement ($1/\sigma_k^2$). |
 
-> How can we minimize communication and encryption overhead in CKKS-based Federated Learning without significantly degrading model accuracy?
-
----
-
-## Proposed Approach
-
-QUANTA-FL introduces a **quantization-aware federated learning pipeline** integrated with CKKS encryption.
-
-### Key Idea
-
-Reduce the precision of model updates before encryption:
-
-```math
-\text{FP32} \rightarrow \text{FP16} \rightarrow \text{(optional INT8)}
